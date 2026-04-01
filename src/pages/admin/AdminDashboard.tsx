@@ -1,6 +1,5 @@
 import { NavLink, Outlet, useNavigate } from 'react-router-dom'
-import { signOut } from 'firebase/auth'
-import { auth } from '../../lib/firebase'
+import { useAuth } from '../../contexts/AuthContext'
 
 const navLinkClass = ({ isActive }: { isActive: boolean }) =>
   `flex items-center gap-3 px-4 py-3 text-sm transition-colors ${
@@ -11,9 +10,10 @@ const navLinkClass = ({ isActive }: { isActive: boolean }) =>
 
 export default function AdminDashboard() {
   const navigate = useNavigate()
+  const { signOut } = useAuth()
 
-  async function handleLogout() {
-    await signOut(auth)
+  function handleLogout() {
+    signOut()
     navigate('/admin/login', { replace: true })
   }
 

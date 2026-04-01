@@ -1,10 +1,9 @@
 import { useLanguage } from '../contexts/LanguageContext'
+import { googleConfig } from '../config/env'
 
-const MAPS_EMBED =
-  'https://maps.google.com/maps?q=Kılıç+Ali+Paşa+Mescidi+Sk.+No:8,+Beyoğlu,+İstanbul&output=embed&hl=en'
+const MAPS_EMBED = `https://www.google.com/maps/embed/v1/place?q=place_id:${googleConfig.placeId}&key=${googleConfig.mapsApiKey}`
 
-const DIRECTIONS_URL =
-  'https://www.google.com/maps/dir/?api=1&destination=Kılıç+Ali+Paşa+Mescidi+Sk.+No:8,+Beyoğlu,+Istanbul,+Turkey'
+const DIRECTIONS_URL = `https://www.google.com/maps/dir/?api=1&destination=Ali+Baba+Kebapcisi&destination_place_id=${googleConfig.placeId}`
 
 interface InfoRowProps {
   label: string

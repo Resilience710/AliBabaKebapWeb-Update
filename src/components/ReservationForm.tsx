@@ -226,7 +226,7 @@ export default function ReservationForm() {
             required
             className={inputClass}
           >
-            {Array.from({ length: 20 }, (_, i) => i + 1).map(n => (
+            {Array.from({ length: 8 }, (_, i) => i + 1).map(n => (
               <option key={n} value={String(n)}>
                 {n} {t('reservations.form.guests.unit')}
               </option>

@@ -110,8 +110,8 @@ function SkeletonCard() {
 }
 
 export default function GoogleReviewsSection() {
-  const { t } = useLanguage()
-  const { reviews, status } = useGoogleReviews(googleConfig.mapsApiKey, googleConfig.placeId)
+  const { t, language } = useLanguage()
+  const { reviews, status } = useGoogleReviews(googleConfig.mapsApiKey, googleConfig.placeId, language)
 
   const googleMapsUrl = googleConfig.placeId 
     ? `https://www.google.com/maps/place/?q=place_id:${googleConfig.placeId}`

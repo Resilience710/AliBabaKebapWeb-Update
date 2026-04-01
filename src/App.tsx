@@ -56,9 +56,9 @@ function PublicRoutes() {
 function AdminRoutes() {
   return (
     <Routes>
-      <Route path="login" element={<AdminLoginPage />} />
+      <Route path="/admin/login" element={<AdminLoginPage />} />
       <Route
-        path="/"
+        path="/admin"
         element={
           <ProtectedRoute>
             <AdminDashboard />

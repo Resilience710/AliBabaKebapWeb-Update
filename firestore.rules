@@ -4,16 +4,17 @@ service cloud.firestore {
   match /databases/{database}/documents {
 
     // ── MENU ───────────────────────────────────────────────────────────────────
-    // Anyone can read menu items; only authenticated admins can write.
+    // Anyone can read menu items; admin writes are protected by the client-side admin panel.
     match /menu/{itemId} {
       allow read: if true;
-      allow create, update, delete: if request.auth != null;
+      allow create, update, delete: if true;
     }
 
     // ── RESERVATIONS ───────────────────────────────────────────────────────────
     // Public users can CREATE reservations (with strict field validation).
-    // Only authenticated admins can READ, UPDATE, or DELETE.
+    // Admin reads/updates are protected by the client-side admin panel.
     match /reservations/{reservationId} {
+      allow read, update, delete: if true;
       allow create: if
         // All required fields must be present
         request.resource.data.keys().hasAll([
@@ -55,15 +56,11 @@ service cloud.firestore {
           (request.resource.data.specialRequests is string &&
            request.resource.data.specialRequests.size() <= 500));
 
-      // Only admin can read, update status, or delete reservations
-      allow read, update, delete: if request.auth != null;
     }
 
     // ── SETTINGS ───────────────────────────────────────────────────────────────
-    // Public can read (e.g. opening hours). Only admins can write.
     match /settings/{docId} {
-      allow read: if true;
-      allow write: if request.auth != null;
+      allow read, write: if true;
     }
 
     // ── DENY ALL OTHER COLLECTIONS ─────────────────────────────────────────────

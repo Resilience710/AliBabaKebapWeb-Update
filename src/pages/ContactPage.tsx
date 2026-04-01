@@ -1,15 +1,10 @@
 import { useLanguage } from '../contexts/LanguageContext'
 import PageTransition from '../components/PageTransition'
+import { googleConfig } from '../config/env'
 
-const MAPS_EMBED = [
-  'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3009.2681538785066!',
-  '2d28.97632671556025!3d41.023522579296474!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!',
-  '4f13.1!3m3!1m2!1s0x14cab9e7a7777c43%3A0x4ca0a10a5ce0bc8d!2sKarakoy%2C%20',
-  'Beyoglu%2FIstanbul!5e0!3m2!1sen!2str!4v1710000000000!5m2!1sen!2str',
-].join('')
+const MAPS_EMBED = `https://www.google.com/maps/embed/v1/place?q=place_id:${googleConfig.placeId}&key=${googleConfig.mapsApiKey}`
 
-const DIRECTIONS_URL =
-  'https://www.google.com/maps/dir/?api=1&destination=Karakoy,Beyoglu,Istanbul,Turkey'
+const DIRECTIONS_URL = `https://www.google.com/maps/dir/?api=1&destination=Ali+Baba+Kebapcisi&destination_place_id=${googleConfig.placeId}`
 
 const SOCIALS = [
   {

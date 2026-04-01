@@ -1,34 +1,36 @@
 import { createContext, useContext, useEffect, useState, ReactNode } from 'react'
-import { onAuthStateChanged, User } from 'firebase/auth'
-import { auth } from '../lib/firebase'
 
-interface AuthContextType {
-  user: User | null
-  loading: boolean
+interface AuthUser {
+  email: string
 }
 
-const AuthContext = createContext<AuthContextType>({ user: null, loading: true })
+interface AuthContextType {
+  user: AuthUser | null
+  loading: boolean
+  signOut: () => void
+}
+
+const AuthContext = createContext<AuthContextType>({ user: null, loading: true, signOut: () => {} })
 
 export function AuthProvider({ children }: { children: ReactNode }) {
-  const [user, setUser] = useState<User | null>(null)
+  const [user, setUser] = useState<AuthUser | null>(null)
   const [loading, setLoading] = useState(true)
 
   useEffect(() => {
-    try {
-      const unsubscribe = onAuthStateChanged(auth, u => {
-        setUser(u)
-        setLoading(false)
-      }, () => {
-        setLoading(false)
-      })
-      return unsubscribe
-    } catch {
-      setLoading(false)
+    const authenticated = localStorage.getItem('admin_authenticated')
+    if (authenticated === 'true') {
+      setUser({ email: 'direncuy@gmail.com' })
     }
+    setLoading(false)
   }, [])
 
+  function signOut() {
+    localStorage.removeItem('admin_authenticated')
+    setUser(null)
+  }
+
   return (
-    <AuthContext.Provider value={{ user, loading }}>
+    <AuthContext.Provider value={{ user, loading, signOut }}>
       {children}
     </AuthContext.Provider>
   )

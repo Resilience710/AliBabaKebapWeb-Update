@@ -1,12 +1,13 @@
 import { useState, FormEvent, useEffect } from 'react'
-import { signInWithEmailAndPassword } from 'firebase/auth'
 import { useNavigate } from 'react-router-dom'
-import { auth } from '../../lib/firebase'
 import {
   getLoginLockout,
   recordLoginSuccess,
   recordLoginFailure,
 } from '../../utils/security'
+
+const ADMIN_EMAIL = 'direncuy@gmail.com'
+const ADMIN_PASSWORD = 'oealtay61'
 
 const inputClass =
   'w-full bg-charcoal border border-cream/15 text-cream placeholder-cream/25 px-4 py-3 text-sm focus:outline-none focus:border-terracotta transition-colors'
@@ -48,7 +49,6 @@ export default function AdminLoginPage() {
     e.preventDefault()
     if (isLocked) return
 
-    // Re-check lockout state right before submitting
     const lockout = getLoginLockout()
     if (lockout.locked) {
       setLockoutSeconds(lockout.secondsLeft)
@@ -59,9 +59,13 @@ export default function AdminLoginPage() {
     setError('')
 
     try {
-      await signInWithEmailAndPassword(auth, email, password)
-      recordLoginSuccess()
-      navigate('/admin', { replace: true })
+      if (email === ADMIN_EMAIL && password === ADMIN_PASSWORD) {
+        localStorage.setItem('admin_authenticated', 'true')
+        recordLoginSuccess()
+        navigate('/admin', { replace: true })
+      } else {
+        throw new Error('invalid')
+      }
     } catch {
       const result = recordLoginFailure()
       if (result.locked) {

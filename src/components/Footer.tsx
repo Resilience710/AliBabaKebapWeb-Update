@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom'
 import { useLanguage } from '../contexts/LanguageContext'
+import { googleConfig } from '../config/env'
 
 const QUICK_LINKS = [
   { key: 'nav.home', to: '/' },
@@ -12,7 +13,7 @@ const QUICK_LINKS = [
 const SOCIALS = [
   { label: 'Instagram', href: 'https://www.instagram.com/alibabakarakoy/', icon: 'IG' },
   { label: 'TripAdvisor', href: 'https://www.tripadvisor.com/Restaurant_Review-g293974-d26681841-Reviews-Ali_Baba_Kebap_Karakoy-Istanbul.html', icon: 'TA' },
-  { label: 'Google Maps', href: 'https://www.google.com/maps/dir/?api=1&destination=Kılıç+Ali+Paşa+Mescidi+Sk.+No:8,+Beyoğlu,+Istanbul,+Turkey', icon: 'G' },
+  { label: 'Google Maps', href: `https://www.google.com/maps/dir/?api=1&destination=Ali+Baba+Kebapcisi&destination_place_id=${googleConfig.placeId}`, icon: 'G' },
 ]
 
 export default function Footer() {

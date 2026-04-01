@@ -1,5 +1,6 @@
 import { useLanguage } from '../contexts/LanguageContext'
 import ScrollReveal from './ScrollReveal'
+import { googleConfig } from '../config/env'
 
 const ACTIONS = [
   {
@@ -31,7 +32,7 @@ const ACTIONS = [
         <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 0 1 0-5 2.5 2.5 0 0 1 0 5z" />
       </svg>
     ),
-    href: 'https://www.google.com/maps/dir/?api=1&destination=Kılıç+Ali+Paşa+Mescidi+Sk.+No:8,+Beyoğlu,+Istanbul,+Turkey',
+    href: `https://www.google.com/maps/dir/?api=1&destination=Ali+Baba+Kebapcisi&destination_place_id=${googleConfig.placeId}`,
     color: 'from-blue-600/20 to-blue-700/10',
     hoverBorder: 'hover:border-blue-500/40',
   },
